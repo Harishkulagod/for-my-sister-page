@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A heartfelt page for my sister — memories, photos, a secret message and a random joke generator." />
+  <title>For My Amazing Sister ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    :root{--accent:#e91e63;--white-rgba: rgba(255,255,255,.15)}
+
+    body{background:linear-gradient(135deg,#ffdde1,#ee9ca7);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto}
+
+    header.hero{height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem}
+    header.hero h1{font-size:clamp(2rem,6vw,3.5rem);text-shadow:0 5px 20px rgba(0,0,0,.3)}
+    header.hero p{max-width:700px;margin-top:1rem;font-size:1rem}
+    .glow-btn{margin-top:1rem;padding:.8rem 1.8rem;border:none;border-radius:40px;background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
+    .glow-btn:focus{outline:3px solid rgba(255,255,255,.18);outline-offset:3px}
+
+    main section{padding:3rem 1rem}
+    .section-title{text-align:center;font-size:1.6rem;margin-bottom:1rem}
+    .message{background:var(--white-rgba);backdrop-filter:blur(8px);border-radius:12px;padding:1.25rem;text-align:center}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+
+    /* Joke generator */
+    .joke-card{background:rgba(255,255,255,.12);padding:1rem;border-radius:12px;text-align:center}
+    .joke-setup{font-weight:600;margin-bottom:.5rem}
+    .joke-punchline{margin-top:.75rem;font-style:italic}
+    .joke-actions{margin-top:1rem;display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+    .small-btn{padding:.5rem .9rem;border-radius:9px;border:none;background:#fff;color:var(--accent);cursor:pointer}
+
+    footer{ text-align:center;padding:2rem;font-size:0.95rem }
+
+    @media(max-width:768px){header.hero{height:50vh}.gallery img{height:150px}}
+  </style>
+</head>
+<body>
+  <header class="hero" role="banner" aria-labelledby="page-title">
+    <div class="container">
+      <h1 id="page-title">💖 My Dear Sister 💖</h1>
+      <p>We may fight, tease, and argue sometimes... but no matter what happens, you will always be one of the most important people in my life.</p>
+      <button class="glow-btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">Our Memories</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="msg-title">
+      <h2 id="msg-title" class="section-title">A Message From Your Brother</h2>
+      <div class="message">
+        <h3>To My Best Supporter ❤️</h3>
+        <p>Thank you for being my guide, my protector, my friend, and my biggest supporter. Every childhood memory feels special because you are in it.</p>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="section-title">Photo Memories 📸</h2>
+      <div class="gallery" role="list">
+        <figure role="listitem"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" alt="Sister and brother laughing at the park" loading="lazy"></figure>
+        <figure role="listitem"><img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?q=80&w=800&auto=format&fit=crop" alt="Birthday celebration" loading="lazy"></figure>
+        <figure role="listitem"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="Childhood holiday" loading="lazy"></figure>
+        <figure role="listitem"><img src="https://images.unsplash.com/photo-1509099836639-18ba6c7f7a46?q=80&w=800&auto=format&fit=crop" alt="Graduation moment" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="memories" aria-labelledby="mem-title">
+      <h2 id="mem-title" class="section-title">Our Journey Together ✨</h2>
+      <div class="message">
+        <p>Playing, fighting, laughing and growing together — different paths, same bond. No distance can reduce our love and respect.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="joke-title">
+      <h2 id="joke-title" class="section-title">Random Joke Generator 🤣</h2>
+      <div class="joke-card" aria-live="polite">
+        <div id="joke" aria-atomic="true">
+          <div class="joke-setup" id="joke-setup">Click the button to get a random joke.</div>
+          <div class="joke-punchline" id="joke-punchline"></div>
+        </div>
+
+        <div class="joke-actions">
+          <button id="joke-btn" class="small-btn" onclick="fetchJoke()">Tell me a joke</button>
+          <button id="copy-joke" class="small-btn">Copy</button>
+          <button id="share-joke" class="small-btn">Share</button>
+        </div>
+        <div id="joke-error" style="margin-top:.5rem;color:#ffdddd" aria-live="assertive"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with ❤️ by Your Brother
+  </footer>
+
+  <!-- Optional background audio (user can play) -->
+  <audio id="bg-audio" controls preload="none" style="position:fixed;top:10px;right:10px;z-index:1000;" aria-label="Play background music">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    async function fetchJoke(){
+      const setupEl = document.getElementById('joke-setup');
+      const punchEl = document.getElementById('joke-punchline');
+      const errEl = document.getElementById('joke-error');
+      const btn = document.getElementById('joke-btn');
+      errEl.textContent = '';
+      btn.disabled = true; btn.textContent = 'Loading...';
+
+      try{
+        const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+        if(!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+        setupEl.textContent = data.setup || '';
+        punchEl.textContent = data.punchline || '';
+      }catch(e){
+        setupEl.textContent = 'Sorry — could not load a joke right now.';
+        punchEl.textContent = '';
+        errEl.textContent = 'Please check your connection and try again.';
+        console.error(e);
+      }finally{
+        btn.disabled = false; btn.textContent = 'Tell me a joke';
+      }
+    }
+
+    document.getElementById('copy-joke').addEventListener('click', async ()=>{
+      const setup = document.getElementById('joke-setup').textContent;
+      const punch = document.getElementById('joke-punchline').textContent;
+      const text = setup + (punch? '\n' + punch : '');
+      if(!text.trim()) return; 
+      try{
+        await navigator.clipboard.writeText(text);
+        const errEl = document.getElementById('joke-error');
+        errEl.style.color = '#ddffdd'; errEl.textContent = 'Copied to clipboard!';
+        setTimeout(()=>errEl.textContent='',2000);
+      }catch(e){
+        alert('Copy failed — your browser may not support clipboard API.');
+      }
+    });
+
+    document.getElementById('share-joke').addEventListener('click', async ()=>{
+      const setup = document.getElementById('joke-setup').textContent;
+      const punch = document.getElementById('joke-punchline').textContent;
+      const text = setup + (punch? '\n' + punch : '');
+      if(navigator.share){
+        try{ await navigator.share({title:'A joke for you', text}); }
+        catch(e){ console.warn('Share failed', e); }
+      }else{
+        alert('Share is not supported on this device. You can copy the joke instead.');
+      }
+    });
+
+    // Load a first joke for fun
+    // (Comment out if you prefer user-initiated only)
+    // fetchJoke();
+  </script>
+</body>
+</html>
